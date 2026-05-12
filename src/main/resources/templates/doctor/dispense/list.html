@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cấp phát thuốc</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div th:replace="fragments/simple-header :: simple-header"></div>
+
+<div class="admin-layout">
+    <aside class="sidebar">
+        <div class="sidebar-title">Phòng khám</div>
+        <nav class="sidebar-nav">
+            <a href="/doctor">Trang chủ</a>
+            <a href="/doctor/appointments">Lịch khám chờ</a>
+            <a href="/doctor/dispense/prescriptions">Đơn thuốc</a>
+            <a href="/profile">Hồ sơ</a>
+        </nav>
+    </aside>
+
+    <main class="admin-main">
+        <div class="container">
+            <section class="card">
+                <h2>Danh sách đơn chờ cấp phát</h2>
+
+                <!-- Success/Error Messages -->
+                <div th:if="${success}" class="alert alert-success" style="padding: 15px; margin-bottom: 20px; border-radius: 4px; background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb;">
+                    <span th:text="${success}"></span>
+                </div>
+
+                <div class="nav">
+                    <a class="btn" href="/doctor">Về trang Bác sĩ</a>
+                </div>
+
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th>Mã đơn</th>
+                        <th>Bệnh nhân</th>
+                        <th>Ngày kê</th>
+                        <th>Trạng thái</th>
+                        <th>Thao tác</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:if="${#lists.isEmpty(prescriptions)}">
+                        <td colspan="5">Không có đơn chờ cấp phát.</td>
+                    </tr>
+                    <tr th:each="prescription : ${prescriptions}">
+                        <td th:text="${prescription.id}"></td>
+                        <td th:text="${prescription.appointment.patient.fullName}"></td>
+                        <td th:text="${#temporals.format(prescription.createdAt, 'dd/MM/yyyy HH:mm')}"></td>
+                        <td><span class="badge" th:text="${prescription.status}"></span></td>
+                        <td>
+                            <a class="link" th:href="@{|/doctor/dispense/prescriptions/${prescription.id}|}">Xem</a>
+
+
+
+
+
+
+
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </section>
+        </div>
+    </main>
+</div>
+</body>
+</html>
+

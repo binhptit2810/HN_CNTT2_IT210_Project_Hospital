@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Hồ sơ y tế</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div th:replace="fragments/navbar :: patient-navbar"></div>
+
+<main class="patient-main">
+    <div class="container">
+        <div class="card">
+            <h2>Hồ sơ y tế</h2>
+
+            <div th:if="${#lists.isEmpty(records)}">Chưa có hồ sơ y tế.</div>
+
+            <div th:each="record : ${records}" class="card" style="margin-top: 16px;">
+                <h3 th:text="${#temporals.format(record.appointment.scheduledAt, 'dd/MM/yyyy HH:mm')}"></h3>
+                <p><strong>Bác sĩ:</strong> <span th:text="${record.appointment.doctor.fullName}"></span></p>
+                <p><strong>Chẩn đoán:</strong> <span th:text="${record.diagnosis}"></span></p>
+                <div class="nav">
+                    <a class="btn" th:href="@{/patient/history/{id}(id=${record.id})}">Xem chi tiết</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

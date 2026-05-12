@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Hồ sơ Bệnh nhân</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: patient-navbar}"></div>
+
+<main class="patient-main">
+    <div class="container">
+        <div class="card">
+            <h2>Hồ sơ Bệnh nhân</h2>
+            <p>Tài khoản: <strong th:text="${user.username}"></strong></p>
+            <p>Vai trò: <span class="badge" th:text="${user.role}"></span></p>
+
+            <form th:action="@{/profile/patient}" method="post" style="margin-top: 16px;" novalidate>
+                <div class="form-row">
+                    <label>Họ và tên</label>
+                    <input type="text" name="fullName" th:value="${patient.fullName}">
+                </div>
+                <div class="form-row">
+                    <label>Số điện thoại</label>
+                    <input type="text" name="phone" th:value="${patient.phone}">
+                </div>
+                <div class="form-row">
+                    <label>Địa chỉ</label>
+                    <input type="text" name="address" th:value="${patient.address}">
+                </div>
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                <button class="btn" type="submit">Cập nhật</button>
+            </form>
+
+            <div class="alert alert-success" th:if="${param.success}">Cập nhật thành công.</div>
+            <div class="nav">
+                <a class="btn" href="/patient">Về trang Bệnh nhân</a>
+                <a class="btn" href="/home">Về trang chủ</a>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

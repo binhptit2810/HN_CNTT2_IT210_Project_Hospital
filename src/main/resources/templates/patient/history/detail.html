@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Chi tiết hồ sơ y tế</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div th:replace="fragments/navbar :: patient-navbar"></div>
+
+<main class="patient-main">
+    <div class="container">
+        <div class="card">
+            <h2>Chi tiết hồ sơ y tế</h2>
+            <div class="nav">
+                <a class="btn" href="/patient/history">Quay lại</a>
+            </div>
+
+            <div class="card" style="margin-top: 20px;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div>
+                        <p><strong>Thời gian khám:</strong></p>
+                        <p th:text="${#temporals.format(record.appointment.scheduledAt, 'dd/MM/yyyy HH:mm')}"></p>
+                    </div>
+                    <div>
+                        <p><strong>Bác sĩ:</strong></p>
+                        <p th:text="${record.appointment.doctor.fullName}"></p>
+                    </div>
+                    <div>
+                        <p><strong>Chuyên khoa:</strong></p>
+                        <p th:text="${record.appointment.doctor.specialty}"></p>
+                    </div>
+                    <div>
+                        <p><strong>Trạng thái:</strong></p>
+                        <p th:text="${record.appointment.status}"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 20px;">
+                <h3>Chẩn đoán</h3>
+                <p th:text="${record.diagnosis}" style="line-height: 1.6;"></p>
+            </div>
+
+            <div class="card" style="margin-top: 20px;">
+                <h3>Ghi chú bác sĩ</h3>
+                <p th:text="${record.notes}" style="line-height: 1.6;"></p>
+            </div>
+
+            <div class="card" style="margin-top: 20px;" th:if="${record.appointment.prescription != null}">
+                <h3>Đơn thuốc</h3>
+                <div th:if="${#lists.isEmpty(record.appointment.prescription.details)}" style="color: #6b7280;">
+                    Không có thuốc được kê trong đơn này.
+                </div>
+                <table class="table" th:if="${!#lists.isEmpty(record.appointment.prescription.details)}">
+                    <thead>
+                    <tr>
+                        <th>Thuốc</th>
+                        <th>Số lượng</th>
+                        <th>Giá (VNĐ)</th>
+                        <th>Cách dùng</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="detail : ${record.appointment.prescription.details}">
+                        <td th:text="${detail.medicine.name}"></td>
+                        <td th:text="${detail.quantity}"></td>
+                        <td th:text="${#numbers.formatDecimal(detail.medicine.price, 1, 'COMMA', 2, 'POINT')}"></td>
+                        <td th:text="${detail.usageInstruction}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+                <p><strong>Trạng thái cấp phát:</strong> <span th:text="${record.appointment.prescription.status}"></span></p>
+            </div>
+
+            <div class="card" style="margin-top: 20px;">
+                <h3>Ghi chú từ bệnh nhân</h3>
+                <p th:text="${record.appointment.note}" style="line-height: 1.6;"></p>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>
+
+

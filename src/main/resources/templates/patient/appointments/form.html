@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Đặt lịch khám</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div th:replace="fragments/navbar :: patient-navbar"></div>
+
+<main class="patient-main">
+    <div class="container">
+        <div class="card">
+            <h2>Đặt lịch khám</h2>
+
+            <div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
+
+            <form method="get" th:action="@{/patient/appointments/new}">
+                <div class="form-row">
+                    <label>Chọn chuyên khoa (tùy chọn)</label>
+                    <select name="specialtyId">
+                        <option value="" th:selected="${selectedSpecialtyId == null}">-- Tất cả chuyên khoa --</option>
+                        <option th:each="spec : ${specialties}"
+                                th:value="${spec.id}"
+                                th:selected="${spec.id == selectedSpecialtyId}"
+                                th:text="${spec.name}"></option>
+                    </select>
+                </div>
+                <button class="btn" type="submit">Lọc bác sĩ</button>
+            </form>
+
+            <form th:action="@{/patient/appointments}" method="post" style="margin-top: 16px;" novalidate>
+                <div class="form-row">
+                    <label>Chọn bác sĩ</label>
+                    <select name="doctorId">
+                        <option value="">-- Chọn bác sĩ --</option>
+                        <option th:each="doc : ${doctors}" th:value="${doc.id}"
+                                th:text="${doc.fullName + ' - ' + doc.specialty}"
+                                th:selected="${appointment?.id == doc.id}"></option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <label>Ngày giờ khám</label>
+                    <input type="datetime-local" name="scheduledAt" th:value="${appointment?.scheduledAt}">
+                </div>
+                <div class="form-row">
+                    <label>Ghi chú</label>
+                    <input type="text" name="note" placeholder="Triệu chứng ban đầu (nếu có)" th:value="${appointment?.note ?: ''}">
+                </div>
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                <div class="nav">
+                    <button class="btn" type="submit">Đặt lịch</button>
+                    <a class="btn" href="/patient">Về trang Bệnh nhân</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+</body>
+</html>

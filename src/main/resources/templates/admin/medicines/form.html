@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thuốc</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div th:replace="fragments/simple-header :: simple-header"></div>
+
+<div class="admin-layout">
+    <div th:replace="fragments/admin-sidebar :: admin-sidebar"></div>
+
+    <main class="admin-main">
+        <div class="container">
+            <section class="card">
+                <h2 th:text="${isEdit} ? 'Cập nhật thuốc' : 'Thêm thuốc'"></h2>
+
+                <div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
+
+                <form th:action="${isEdit} ? @{|/admin/medicines/${medicine.id}|} : @{/admin/medicines}" method="post" novalidate>
+                    <div class="form-row">
+                        <label>Tên thuốc</label>
+                        <input type="text" name="name" th:value="${medicine.name}">
+                    </div>
+                    <div class="form-row">
+                        <label>Số lượng</label>
+                        <input type="number" name="stock" th:value="${medicine.stock}">
+                    </div>
+                    <div class="form-row">
+                        <label>Giá</label>
+                        <input type="number" name="price" th:value="${medicine.price}">
+                    </div>
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                    <div class="nav">
+                        <button class="btn" type="submit">Lưu</button>
+                        <a class="btn" href="/admin/medicines">Quay lại</a>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </main>
+</div>
+</body>
+</html>

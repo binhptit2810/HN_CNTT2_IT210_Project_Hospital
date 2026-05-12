@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Khám bệnh</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div th:replace="fragments/simple-header :: simple-header"></div>
+
+<div class="admin-layout">
+    <aside class="sidebar">
+        <div class="sidebar-title">Phòng khám</div>
+        <nav class="sidebar-nav">
+            <a href="/doctor">Trang chủ</a>
+            <a href="/doctor/appointments">Lịch khám chờ</a>
+            <a href="/doctor/dispense/prescriptions">Đơn thuốc</a>
+            <a href="/profile">Hồ sơ</a>
+        </nav>
+    </aside>
+
+    <main class="admin-main">
+        <div class="container">
+            <section class="card">
+                <h2>Khám bệnh</h2>
+                <div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
+
+                <div class="card" style="margin-bottom: 16px;">
+                    <p><strong>Bệnh nhân:</strong> <span th:text="${appointment.patient.fullName}"></span></p>
+                    <p><strong>Thời gian:</strong> <span th:text="${#temporals.format(appointment.scheduledAt, 'dd/MM/yyyy HH:mm')}"></span></p>
+                    <p><strong>Ghi chú:</strong> <span th:text="${appointment.note}"></span></p>
+                </div>
+
+                <form th:action="@{|/doctor/appointments/${appointment.id}/visit|}" method="post" novalidate>
+                    <div class="form-row">
+                        <label>Chẩn đoán</label>
+                        <input type="text" name="diagnosis" placeholder="Chẩn đoán chính" th:value="${visitData?.diagnosis ?: ''}">
+                    </div>
+                    <div class="form-row">
+                        <label>Ghi chú khám</label>
+                        <input type="text" name="notes" placeholder="Triệu chứng, kết quả khám" th:value="${visitData?.notes ?: ''}">
+                    </div>
+
+                    <h3>Kê đơn thuốc</h3>
+                    <table class="table">
+                        <thead>
+                        <tr>
+                            <th>Thuốc</th>
+                            <th>Số lượng</th>
+                            <th>Cách dùng</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="i : ${#numbers.sequence(1,5)}">
+                            <td>
+                                <select name="medicineId">
+                                    <option value="">-- Chọn thuốc --</option>
+                                    <option th:each="med : ${medicines}" th:value="${med.id}"
+                                            th:text="${med.name}"></option>
+                                </select>
+                            </td>
+                            <td><input type="number" name="quantity" placeholder="1"></td>
+                            <td><input type="text" name="usageInstruction" placeholder="2 viên/ngày"></td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                    <div class="nav">
+                        <button class="btn" type="submit">Lưu kết quả</button>
+                        <a class="btn" href="/doctor/appointments">Quay lại</a>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </main>
+</div>
+</body>
+</html>

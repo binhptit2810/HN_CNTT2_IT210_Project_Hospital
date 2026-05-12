@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+<header class="navbar" th:fragment="doctor-navbar">
+    <div class="navbar-container">
+        <div class="navbar-brand">
+            <h1>Phòng khám điện tử</h1>
+        </div>
+        <nav class="navbar-menu">
+            <a href="/doctor" class="nav-link">Tổng quan</a>
+            <a href="/doctor/appointments" class="nav-link nav-link-primary">Lịch khám chờ</a>
+            <a href="/doctor/dispense/prescriptions" class="nav-link">Đơn thuốc</a>
+            <a href="/profile" class="nav-link">Hồ sơ</a>
+            <a href="/home" class="nav-link">Trang chủ</a>
+        </nav>
+        <div class="navbar-user">
+            <span class="user-name"><span th:text="${doctorName}"></span></span>
+            <form th:action="@{/logout}" method="post" class="logout-form">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                <button class="btn-logout" type="submit">Đăng xuất</button>
+            </form>
+        </div>
+    </div>
+</header>
+</body>
+</html>
+

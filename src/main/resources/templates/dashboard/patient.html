@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Bệnh nhân</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: patient-navbar}"></div>
+
+<main class="patient-main">
+    <div class="container">
+        <div class="nav">
+            <a class="btn" href="/patient/appointments/new">Đặt lịch khám ngay</a>
+            <a class="btn" href="/patient/appointments">Xem lịch hẹn</a>
+            <a class="btn" href="/patient/history">Xem hồ sơ y tế</a>
+        </div>
+
+        <section class="card">
+            <h2>Chào mừng</h2>
+            <p style="color: #666; font-size: 16px;">
+                Chào mừng bạn đến với trang web đặt khám chữa bệnh trực tuyến.
+                Hãy chọn một trong các tùy chọn phía trên để bắt đầu.
+            </p>
+        </section>
+    </div>
+</main>
+</body>
+</html>

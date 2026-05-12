@@ -1,0 +1,7 @@
+package com.attraction.hospitalproject.model;
+
+public enum Role {
+    ADMIN,
+    DOCTOR,
+    PATIENT
+}

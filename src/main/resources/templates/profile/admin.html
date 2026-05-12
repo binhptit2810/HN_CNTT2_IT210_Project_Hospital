@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Hồ sơ Admin</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div th:replace="fragments/simple-header :: simple-header"></div>
+
+<div class="admin-layout">
+    <aside class="sidebar">
+        <div class="sidebar-title">Quản lý hệ thống</div>
+        <nav class="sidebar-nav">
+            <a href="/admin">Trang chủ</a>
+            <a href="/admin/medicines">Quản lý thuốc</a>
+            <a href="/dispense/prescriptions">Cấp phát thuốc</a>
+            <a href="/profile">Hồ sơ</a>
+        </nav>
+    </aside>
+
+    <main class="admin-main">
+        <div class="container">
+            <div class="card">
+                <h2>Hồ sơ Admin</h2>
+                <p>Tài khoản: <strong th:text="${user.username}"></strong></p>
+                <p>Vai trò: <span class="badge" th:text="${user.role}"></span></p>
+                <div class="nav">
+                    <a class="btn" href="/home">Về trang chủ</a>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lịch hẹn của tôi</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: patient-navbar}"></div>
+
+<main class="patient-main">
+    <div class="container">
+        <div class="card">
+            <h2>Lịch hẹn của tôi</h2>
+            <div class="nav">
+                <a class="btn" href="/patient/appointments/new">Đặt lịch mới</a>
+                <a class="btn" href="/patient">Về trang Bệnh nhân</a>
+            </div>
+
+            <div th:if="${param.cancelled}" class="alert alert-success">Lịch khám đã được hủy thành công!</div>
+            <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>Bác sĩ</th>
+                    <th>Chuyên khoa</th>
+                    <th>Thời gian</th>
+                    <th>Trạng thái</th>
+<!--                    <th>Ghi chú</th>-->
+                    <th>Hành động</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:if="${#lists.isEmpty(appointments)}" >
+                    <td colspan="6">Chưa có lịch hẹn.</td>
+                </tr>
+                <tr th:each="item : ${appointments}">
+<!--                    th:if="${item.doctor.getFullName== 'Bác sĩ Lê Minh'-->
+                    <td th:text="${item.doctor.fullName}"></td>
+                    <td th:text="${item.doctor.specialty}"></td>
+                    <td>
+                        <span th:text="${#temporals.format(item.scheduledAt, 'dd/MM/yyyy HH:mm')}"></span>
+                        <br/>
+                        <small th:if="${item.status.name() == 'CHO_KHAM'}"
+                               style="color: #666; font-size: 11px;"
+                               th:text="'Hủy được đến: ' + ${#temporals.format(item.scheduledAt.minusHours(24), 'dd/MM/yyyy HH:mm')}"></small>
+                    </td>
+                    <td>
+                        <span th:text="${item.status}"></span>
+                        <br/>
+                        <small th:if="${item.status.name() == 'CHO_KHAM'}" style="color: #28a745; font-size: 11px;">
+<!--                            Có thể hủy-->
+                        </small>
+                        <small th:if="${item.status.name() == 'DA_KHAM'}" style="color: #6c757d; font-size: 11px;">
+<!--                            - Đã hoàn thành-->
+                        </small>
+                        <small th:if="${item.status.name() == 'DA_HUY'}" style="color: #dc3545; font-size: 11px;">
+<!--                            - Đã hủy-->
+                        </small>
+                    </td>
+<!--                    <td th:text="${item.note}"></td>-->
+                    <td>
+                        <form method="post" th:action="@{/patient/appointments/{id}/cancel(id=${item.id})}" style="display: inline-block;">
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                            <button class="btn btn-danger" type="submit"
+                                    onclick="return confirm('Bạn chắc chắn muốn hủy lịch khám này?')"
+                                    th:if="${item.status.name() == 'CHO_KHAM' && canCancelMap != null && canCancelMap.get(item.id)}"
+                                    title="Bấm để hủy lịch khám này">
+                                Hủy
+                            </button>
+                            <span th:if="${item.status.name() == 'CHO_KHAM' && (canCancelMap == null || !canCancelMap.get(item.id))}" style="color: #dc3545;">
+                                Không hủy được vì quá thời gian hủy
+                            </span>
+                            <span th:unless="${item.status.name() == 'CHO_KHAM'}" style="color: #999; font-size: 12px;">
+                                <span th:if="${item.status.name() == 'DA_KHAM'}"></span>
+                                <span th:if="${item.status.name() == 'DA_HUY'}"></span>
+                            </span>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cấp phát thuốc</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div th:replace="fragments/simple-header :: simple-header"></div>
+
+<div class="admin-layout">
+    <div th:replace="fragments/admin-sidebar :: admin-sidebar"></div>
+
+    <main class="admin-main">
+        <div class="container">
+            <section class="card">
+                <h2>Danh sách đơn chờ cấp phát</h2>
+                <div class="nav">
+                    <a class="btn" href="/dispense/prescriptions/history">Lịch sử cấp phát</a>
+                </div>
+
+                <div class="alert alert-success" th:if="${param.success}">Đã xác nhận cấp phát thành công.</div>
+
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th>Mã đơn</th>
+                        <th>Bệnh nhân</th>
+                        <th>Ngày kê</th>
+                        <th>Trạng thái</th>
+                        <th>Thao tác</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:if="${#lists.isEmpty(prescriptions)}">
+                        <td colspan="5">Không có đơn chờ cấp phát.</td>
+                    </tr>
+                    <tr th:each="prescription : ${prescriptions}">
+                        <td th:text="${prescription.id}"></td>
+                        <td th:text="${prescription.appointment.patient.fullName}"></td>
+                        <td th:text="${#temporals.format(prescription.createdAt, 'dd/MM/yyyy HH:mm')}"></td>
+                        <td><span class="badge" th:text="${prescription.status}"></span></td>
+                        <td>
+                            <a class="link" th:href="@{|/dispense/prescriptions/${prescription.id}|}">Xem</a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </section>
+        </div>
+    </main>
+</div>
+</body>
+</html>

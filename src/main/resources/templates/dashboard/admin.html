@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Trang quản trị</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div th:replace="fragments/simple-header :: simple-header"></div>
+
+<div class="admin-layout">
+    <div th:replace="fragments/admin-sidebar :: admin-sidebar"></div>
+
+    <main class="admin-main">
+        <div class="container">
+            <!-- Thống kê hệ thống -->
+            <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 30px;">
+                <!-- Box 1: Tổng số Thuốc -->
+                <div class="card" style="border-left: 5px solid #007bff; text-align: center; padding: 30px;">
+                    <h3 style="color: #666; margin-bottom: 10px;">Tổng số Thuốc</h3>
+                    <p style="font-size: 48px; font-weight: bold; color: #007bff; margin: 0;" th:text="${totalMedicines}">0</p>
+                </div>
+
+                <!-- Box 2: Tài khoản Bệnh nhân -->
+                <div class="card" style="border-left: 5px solid #28a745; text-align: center; padding: 30px;">
+                    <h3 style="color: #666; margin-bottom: 10px;">Tài khoản Bệnh nhân</h3>
+                    <p style="font-size: 48px; font-weight: bold; color: #28a745; margin: 0;" th:text="${totalPatients}">0</p>
+                </div>
+
+                <!-- Box 3: Tổng Lịch khám -->
+                <div class="card" style="border-left: 5px solid #ffc107; text-align: center; padding: 30px;">
+                    <h3 style="color: #666; margin-bottom: 10px;">Tổng Lịch khám</h3>
+                    <p style="font-size: 48px; font-weight: bold; color: #ffc107; margin: 0;" th:text="${totalAppointments}">0</p>
+                </div>
+            </section>
+
+            <section class="card" style="margin-top: 16px;">
+                <h3>Chức năng chính</h3>
+                <ul>
+                    <li><strong>Quản lý người dùng:</strong> Tạo tài khoản bác sĩ, khóa/mở khóa tài khoản</li>
+                    <li><strong>Quản lý chuyên khoa:</strong> Thêm và quản lý danh sách chuyên khoa</li>
+                    <li><strong>Quản lý thuốc:</strong> Thêm, sửa, xóa thuốc trong danh mục</li>
+                    <li><strong>Cấp phát thuốc:</strong> Xác nhận phát thuốc cho bệnh nhân</li>
+                    <li><strong>Báo cáo thống kê:</strong> Xem các báo cáo hệ thống</li>
+                </ul>
+                <div class="nav">
+                    <a class="btn" href="/admin/users">Quản lý người dùng</a>
+                    <a class="btn" href="/admin/specialties">Quản lý chuyên khoa</a>
+                    <a class="btn" href="/admin/medicines">Quản lý thuốc</a>
+                    <a class="btn" href="/dispense/prescriptions">Cấp phát thuốc</a>
+                </div>
+            </section>
+        </div>
+    </main>
+</div>
+</body>
+</html>
